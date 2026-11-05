@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Landing sections live in src/components/fz/ and editable content/placeholders in src/lib/fz-data.ts — keeps copy swappable without touching layout.
