@@ -46,6 +46,18 @@ export const PRODUCTS = [
 export const PRICE_PLACEHOLDER = "R$ —,—"; // PLACEHOLDER
 export const SIZES_DEMO = ["P", "M", "G", "GG"];
 
+// Botão flutuante de WhatsApp.
+// PLACEHOLDER — troque "number" pelo número real: código do país + DDD + número, só dígitos.
+export const WHATSAPP = {
+  number: "5511999999999",
+  message: "Olá! Vim pelo site da Fronteira Zero e quero saber mais sobre as camisetas.",
+};
+
+export function whatsappUrl() {
+  const digits = WHATSAPP.number.replace(/\D/g, "");
+  return `https://wa.me/${digits}?text=${encodeURIComponent(WHATSAPP.message)}`;
+}
+
 export const GALLERY = [
   { img: gStreet, alt: "Skatistas de streetwear sob viaduto à noite", cls: "md:col-span-4 md:row-span-1 aspect-[16/10]" },
   { img: ronin, alt: "Estética cyberpunk japonesa", cls: "md:col-span-2 md:row-span-2 aspect-[3/4] md:aspect-auto" },

@@ -10,6 +10,7 @@ import { NewsletterSection } from "@/components/fz/NewsletterSection";
 import { FAQSection } from "@/components/fz/FAQSection";
 import { FinalCTA } from "@/components/fz/FinalCTA";
 import { Footer } from "@/components/fz/Footer";
+import { WhatsAppFloat } from "@/components/fz/WhatsAppFloat";
 
 const TITLE = "Fronteira Zero | Streetwear Geek e Cultura Futurista";
 const DESC = "Explore a Fronteira Zero, uma proposta de streetwear geek inspirada em games, anime, tecnologia e cultura cyberpunk.";
@@ -44,6 +45,7 @@ function Index() {
         <FinalCTA />
       </main>
       <Footer />
+      <WhatsAppFloat />
     </>
   );
 }

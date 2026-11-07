@@ -35,6 +35,8 @@
   --color-surface: var(--surface);
   --color-neon: var(--neon);
   --color-signal: var(--signal);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
 }
 
 :root {
@@ -57,6 +59,8 @@
   --accent-foreground: var(--foreground);
   --neon: var(--accent);
   --signal: oklch(0.66 0.22 25); /* #FF3B3B */
+  --whatsapp: oklch(0.76 0.19 145); /* #25D366 */
+  --whatsapp-foreground: oklch(0.99 0 0);
   --destructive: var(--signal);
   --destructive-foreground: var(--foreground);
   --border: oklch(1 0 0 / 10%);
@@ -121,6 +125,7 @@
 @keyframes scan { from { transform: translateY(-100%); } to { transform: translateY(100vh); } }
 @keyframes drift { 50% { transform: translateY(-8px); } }
 @keyframes scrolldot { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(14px); opacity: 0; } }
+@keyframes wa-pulse { 0% { transform: scale(1); opacity: 0.5; } 70%, 100% { transform: scale(1.55); opacity: 0; } }
 @keyframes glitch {
   0%, 92%, 100% { transform: none; text-shadow: none; }
   93% { transform: translateX(-2px); text-shadow: 2px 0 var(--signal), -2px 0 var(--primary); }
@@ -133,6 +138,7 @@
 @utility animate-drift { animation: drift 6s ease-in-out infinite; }
 @utility animate-scan { animation: scan 7s linear infinite; }
 @utility animate-scrolldot { animation: scrolldot 1.6s ease-out infinite; }
+@utility animate-wa-pulse { animation: wa-pulse 2.4s ease-out infinite; }
 @utility animate-glitch { animation: glitch 6s steps(1) infinite; }
 
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
