@@ -28,7 +28,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t">
-        <div className="mx-auto flex max-w-[1400px] flex-col justify-between gap-2 px-5 py-6 tag text-muted-foreground sm:flex-row sm:pr-24 lg:px-10 lg:pr-28">
+        <div className="mx-auto flex max-w-[1400px] flex-col justify-between gap-2 px-5 py-6 tag text-muted-foreground sm:flex-row pr-24 lg:px-10 lg:pr-28">
           <span>© {new Date().getFullYear()} Fronteira Zero. Todos os direitos reservados.</span>
           <span>FZ // SINAL ENCERRADO</span>
         </div>
