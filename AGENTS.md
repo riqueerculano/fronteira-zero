@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Landing sections live in src/components/fz/ and editable content/placeholders in src/lib/fz-data.ts — keeps copy swappable without touching layout.
+- Hero CTA bounds drive mobile floating-contact collision detection; keep data-hero-actions on the CTA group so the fixed contact control never covers those actions during scrolling.

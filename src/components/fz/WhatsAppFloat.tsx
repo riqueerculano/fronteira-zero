@@ -1,17 +1,38 @@
+import { useEffect, useRef, useState } from "react";
 import { track, whatsappUrl } from "@/lib/fz-data";
 
 // Botão flutuante de WhatsApp no layout do site:
 // canto vivo, grade neon, cantos de HUD e rótulo mono revelado no hover.
 export function WhatsAppFloat() {
+  const ref = useRef<HTMLAnchorElement>(null);
+  const [overlapsActions, setOverlapsActions] = useState(false);
+  useEffect(() => {
+    const checkClearance = () => {
+      const actions = document.querySelector("[data-hero-actions]");
+      const contact = ref.current;
+      if (!actions || !contact) return;
+      const a = actions.getBoundingClientRect();
+      const b = contact.getBoundingClientRect();
+      setOverlapsActions(window.innerWidth < 768 && a.bottom > b.top - 12 && a.top < b.bottom + 12);
+    };
+    checkClearance();
+    window.addEventListener("scroll", checkClearance, { passive: true });
+    window.addEventListener("resize", checkClearance);
+    return () => {
+      window.removeEventListener("scroll", checkClearance);
+      window.removeEventListener("resize", checkClearance);
+    };
+  }, []);
   return (
     <a
+      ref={ref}
       href={whatsappUrl()}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Falar no WhatsApp"
       onClick={() => track("whatsapp_click")}
-      style={{ bottom: "max(1.25rem, env(safe-area-inset-bottom))" }}
-      className="group fixed right-4 z-40 flex items-stretch animate-rise [animation-delay:600ms] lg:right-8"
+      style={{ visibility: overlapsActions ? "hidden" : "visible" }}
+      className="whatsapp-float group fixed right-5 z-40 flex items-stretch lg:right-8"
     >
       {/* Rótulo — aparece no hover (desktop) */}
       <span
