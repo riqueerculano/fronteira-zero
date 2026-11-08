@@ -116,6 +116,17 @@
   background: linear-gradient(to right, var(--background) 0%, color-mix(in oklab, var(--background) 75%, transparent) 40%, transparent 75%);
 }
 
+.hero-shade {
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--background) 35%, transparent), color-mix(in oklab, var(--background) 82%, transparent) 45%, var(--background) 100%);
+}
+.hero-headline { letter-spacing: 0; }
+.whatsapp-float { bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)); }
+@media (min-width: 768px) {
+  .hero-shade {
+    background: linear-gradient(to right, var(--background) 0%, color-mix(in oklab, var(--background) 88%, transparent) 35%, color-mix(in oklab, var(--background) 25%, transparent) 70%, transparent 100%);
+  }
+}
+
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @keyframes blink { 50% { opacity: 0.2; } }
 @keyframes scan { from { transform: translateY(-100%); } to { transform: translateY(100vh); } }

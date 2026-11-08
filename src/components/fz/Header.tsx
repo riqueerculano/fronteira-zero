@@ -3,6 +3,7 @@ import { Menu, Search, ShoppingBag, X } from "lucide-react";
 import { BRAND, NAV, track } from "@/lib/fz-data";
 import { cn } from "@/lib/utils";
 import { CtaLink } from "./primitives";
+import { Button } from "@/components/ui/button";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -22,8 +23,8 @@ export function Header() {
 
   return (
     <header className={cn("fixed inset-x-0 top-0 z-50 transition-colors duration-500", scrolled || open ? "bg-background border-b" : "bg-transparent")}>
-      <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-5 lg:h-20 lg:px-10">
-        <a href="#inicio" className="font-display text-lg font-bold tracking-tight" aria-label={`${BRAND.name} — início`}>
+      <div className="mx-auto grid h-16 max-w-[1400px] grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-5 sm:flex sm:justify-between lg:h-20 lg:px-10">
+        <a href="#inicio" className="min-w-0 whitespace-nowrap font-display text-sm font-bold tracking-normal min-[375px]:text-base sm:text-lg" aria-label={`${BRAND.name} — início`}>
           FRONTEIRA<span className="text-primary">/</span>ZERO
         </a>
         <nav aria-label="Principal" className="hidden lg:block">
@@ -35,13 +36,13 @@ export function Header() {
             ))}
           </ul>
         </nav>
-        <div className="flex items-center gap-1">
+        <div className="flex shrink-0 items-center gap-0 sm:gap-1">
           <a href="#produtos" aria-label="Buscar produtos" className="grid size-11 place-items-center text-foreground/80 hover:text-primary"><Search className="size-5" /></a>
           <a href="#produtos" aria-label="Sacola (em breve)" className="grid size-11 place-items-center text-foreground/80 hover:text-primary"><ShoppingBag className="size-5" /></a>
           <CtaLink href="#colecoes" className="ml-3 hidden min-h-10 px-4 lg:inline-flex">Explorar drop</CtaLink>
-          <button type="button" className="grid size-11 place-items-center lg:hidden" aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((v) => !v)}>
+          <Button type="button" variant="ghost" size="icon" className="grid size-11 rounded-none place-items-center hover:bg-primary/10 hover:text-primary lg:hidden" aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((v) => !v)}>
             {open ? <X className="size-6" /> : <Menu className="size-6" />}
-          </button>
+          </Button>
         </div>
       </div>
       {open && (
