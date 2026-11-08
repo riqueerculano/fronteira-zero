@@ -18,14 +18,14 @@ export function HeroSection() {
       <div aria-hidden className="absolute bottom-10 right-10 hidden h-40 w-px bg-gradient-to-b from-transparent via-primary to-transparent lg:block animate-drift" />
       <div aria-hidden className="absolute left-10 top-1/2 hidden h-px w-24 bg-primary/60 xl:block" />
 
-      <div className="relative mx-auto w-full max-w-[1400px] px-5 pb-28 pt-40 md:pb-28 md:pt-48 lg:px-10">
+      <div className="relative mx-auto w-full max-w-[1400px] px-5 pb-28 pt-40 md:pb-16 md:pt-44 lg:px-10 lg:pb-28 lg:pt-48">
         <div className="max-w-2xl">
           <div className="flex min-w-0 items-center gap-3 animate-rise">
             <span className="size-2 shrink-0 bg-signal animate-blink" aria-hidden />
             <Tag className="hidden md:inline">Transmissão estabelecida // FZ-001</Tag>
             <Tag className="md:hidden">Transmissão estabelecida</Tag>
           </div>
-          <h1 className="hero-headline mt-6 text-[2.75rem] font-bold uppercase leading-[0.94] tracking-normal min-[375px]:text-5xl min-[480px]:text-6xl md:text-7xl lg:text-8xl xl:text-[7rem] animate-rise [animation-delay:150ms]">
+          <h1 className="hero-headline mt-6 text-[2.75rem] font-bold uppercase leading-[0.94] tracking-normal min-[375px]:text-5xl min-[480px]:text-6xl md:text-6xl lg:text-8xl xl:text-[7rem] animate-rise [animation-delay:150ms]">
             <span className="block">O futuro</span><span className="block">não segue</span><span className="text-primary animate-glitch inline-block">regras.</span>
           </h1>
           <p className="mt-7 max-w-md text-base leading-relaxed text-foreground md:text-lg animate-rise [animation-delay:300ms]">
