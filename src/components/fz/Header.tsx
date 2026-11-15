@@ -22,13 +22,13 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className={cn("fixed inset-x-0 top-0 z-50 transition-colors duration-500", scrolled || open ? "bg-background border-b" : "bg-transparent")}>
+    <header className={cn("fixed inset-x-0 top-0 z-50 transition-colors duration-500 md:border-b md:bg-background/95 md:backdrop-blur-md", scrolled || open ? "bg-background border-b" : "bg-transparent")}>
       <div className="mx-auto grid h-16 max-w-[1400px] grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-5 sm:flex sm:justify-between lg:h-20 lg:px-10">
         <a href="#inicio" className="min-w-0 whitespace-nowrap font-display text-sm font-bold tracking-normal min-[375px]:text-base sm:text-lg" aria-label={`${BRAND.name} — início`}>
           FRONTEIRA<span className="text-primary">/</span>ZERO
         </a>
-        <nav aria-label="Principal" className="hidden lg:block">
-          <ul className="flex gap-8">
+        <nav aria-label="Principal" className="hidden shrink-0 md:block">
+          <ul className="flex gap-4 lg:gap-8">
             {NAV.map((n) => (
               <li key={n.href}>
                 <a href={n.href} onClick={() => track("nav_click", { href: n.href })} className="tag text-foreground/70 transition-colors hover:text-primary">{n.label}</a>
@@ -40,13 +40,13 @@ export function Header() {
           <a href="#produtos" aria-label="Buscar produtos" className="grid size-11 place-items-center text-foreground/80 hover:text-primary"><Search className="size-5" /></a>
           <a href="#produtos" aria-label="Sacola (em breve)" className="grid size-11 place-items-center text-foreground/80 hover:text-primary"><ShoppingBag className="size-5" /></a>
           <CtaLink href="#colecoes" className="ml-3 hidden min-h-10 px-4 lg:inline-flex">Explorar drop</CtaLink>
-          <Button type="button" variant="ghost" size="icon" className="grid size-11 rounded-none place-items-center hover:bg-primary/10 hover:text-primary lg:hidden" aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((v) => !v)}>
+          <Button type="button" variant="ghost" size="icon" className="grid size-11 rounded-none place-items-center hover:bg-primary/10 hover:text-primary md:hidden" aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((v) => !v)}>
             {open ? <X className="size-6" /> : <Menu className="size-6" />}
           </Button>
         </div>
       </div>
       {open && (
-        <nav id="mobile-menu" aria-label="Menu mobile" className="grid-lines h-[calc(100dvh-4rem)] border-t bg-background px-5 py-10 lg:hidden">
+        <nav id="mobile-menu" aria-label="Menu mobile" className="grid-lines h-[calc(100dvh-4rem)] border-t bg-background px-5 py-10 md:hidden">
           <ul className="space-y-2">
             {NAV.map((n, i) => (
               <li key={n.href} className="animate-rise" style={{ animationDelay: `${i * 60}ms` }}>
