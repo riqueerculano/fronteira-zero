@@ -23,23 +23,23 @@ export function Header() {
 
   return (
     <header className={cn("fixed inset-x-0 top-0 z-50 transition-colors duration-500 md:border-b md:bg-background/95 md:backdrop-blur-md", scrolled || open ? "bg-background border-b" : "bg-transparent")}>
-      <div className="mx-auto grid h-16 max-w-[1400px] grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-5 sm:flex sm:justify-between lg:h-20 lg:px-10">
+      <div className="mx-auto grid h-16 max-w-[1400px] grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-5 sm:flex sm:justify-between sm:gap-5 lg:h-20 lg:px-10">
         <a href="#inicio" className="min-w-0 whitespace-nowrap font-display text-sm font-bold tracking-normal min-[375px]:text-base sm:text-lg" aria-label={`${BRAND.name} — início`}>
           FRONTEIRA<span className="text-primary">/</span>ZERO
         </a>
         <nav aria-label="Principal" className="hidden shrink-0 md:block">
-          <ul className="flex gap-4 lg:gap-8">
+          <ul className="flex gap-3 lg:gap-8">
             {NAV.map((n) => (
-              <li key={n.href}>
+              <li key={n.href} className={n.href === "#inicio" ? "hidden lg:block" : undefined}>
                 <a href={n.href} onClick={() => track("nav_click", { href: n.href })} className="tag text-foreground/70 transition-colors hover:text-primary">{n.label}</a>
               </li>
             ))}
           </ul>
         </nav>
         <div className="flex shrink-0 items-center gap-0 sm:gap-1">
-          <a href="#produtos" aria-label="Buscar produtos" className="hidden size-11 place-items-center text-foreground/80 hover:text-primary min-[400px]:grid"><Search className="size-5" /></a>
+          <a href="#produtos" aria-label="Buscar produtos" className="hidden size-11 place-items-center text-foreground/80 hover:text-primary min-[400px]:grid md:hidden lg:grid"><Search className="size-5" /></a>
           <a href="#produtos" aria-label="Sacola (em breve)" className="grid size-11 place-items-center text-foreground/80 hover:text-primary"><ShoppingBag className="size-5" /></a>
-          <CtaLink href="#colecoes" className="ml-3 hidden min-h-10 px-4 lg:inline-flex">Explorar drop</CtaLink>
+          <CtaLink href="#colecoes" className="ml-3 hidden min-h-10 px-4 md:inline-flex">Explorar drop</CtaLink>
           <Button type="button" variant="ghost" size="icon" className="grid size-11 rounded-none place-items-center hover:bg-primary/10 hover:text-primary md:hidden" aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((v) => !v)}>
             {open ? <X className="size-6" /> : <Menu className="size-6" />}
           </Button>
