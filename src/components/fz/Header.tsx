@@ -37,7 +37,7 @@ export function Header() {
           </ul>
         </nav>
         <div className="flex shrink-0 items-center gap-0 sm:gap-1">
-          <a href="#produtos" aria-label="Buscar produtos" className="grid size-11 place-items-center text-foreground/80 hover:text-primary"><Search className="size-5" /></a>
+          <a href="#produtos" aria-label="Buscar produtos" className="hidden size-11 place-items-center text-foreground/80 hover:text-primary min-[400px]:grid"><Search className="size-5" /></a>
           <a href="#produtos" aria-label="Sacola (em breve)" className="grid size-11 place-items-center text-foreground/80 hover:text-primary"><ShoppingBag className="size-5" /></a>
           <CtaLink href="#colecoes" className="ml-3 hidden min-h-10 px-4 lg:inline-flex">Explorar drop</CtaLink>
           <Button type="button" variant="ghost" size="icon" className="grid size-11 rounded-none place-items-center hover:bg-primary/10 hover:text-primary md:hidden" aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((v) => !v)}>

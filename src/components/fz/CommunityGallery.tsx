@@ -18,9 +18,9 @@ export function CommunityGallery() {
           ))}
         </div>
         <Reveal className="mt-12 flex flex-col items-start justify-between gap-6 border-t pt-8 sm:flex-row sm:items-center">
-          <div className="flex items-center gap-4">
-            <Instagram className="size-6 text-accent" aria-hidden />
-            <span className="font-mono text-lg">{BRAND.instagram}</span>
+          <div className="flex min-w-0 items-center gap-4">
+            <Instagram className="size-6 shrink-0 text-accent" aria-hidden />
+            <span className="min-w-0 break-all font-mono text-lg">{BRAND.instagram}</span>
           </div>
           <a href={ig} onClick={() => track("social_click")} className="tag text-primary hover:underline underline-offset-8">
             Acompanhe a Fronteira Zero →
