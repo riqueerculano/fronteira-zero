@@ -1,13 +1,40 @@
-import { PRICE_PLACEHOLDER, PRODUCTS, SIZES_DEMO, track } from "@/lib/fz-data";
+import { useState } from "react";
+import { PRICE_PLACEHOLDER, PRODUCT_FILTERS, PRODUCTS, SIZES_DEMO, track, type ProductFilter } from "@/lib/fz-data";
 import { Reveal, SectionHead } from "./primitives";
 
 export function FeaturedProducts() {
+  const [selectedFilter, setSelectedFilter] = useState<ProductFilter>("ALL");
+  const visibleProducts = selectedFilter === "ALL"
+    ? PRODUCTS
+    : PRODUCTS.filter((product) => product.universe === selectedFilter);
+
   return (
     <section id="produtos" className="border-y bg-graphite py-24 lg:py-36">
       <div className="mx-auto max-w-[1400px] px-5 lg:px-10">
         <SectionHead tag="// 03 — Equipamento" title="Equipamento para outra realidade." sub="Design urbano. Identidade digital. Atitude sem fronteiras." />
-        <ul className="mt-14 grid gap-x-4 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-          {PRODUCTS.map((p, i) => (
+        <div className="mt-10 flex flex-wrap gap-2" role="group" aria-label="Filtrar produtos por universo">
+          {PRODUCT_FILTERS.map((filter) => {
+            const isActive = selectedFilter === filter;
+            return (
+              <button
+                key={filter}
+                type="button"
+                aria-pressed={isActive}
+                aria-controls="product-grid"
+                onClick={() => setSelectedFilter(filter)}
+                className={`min-h-12 whitespace-nowrap border px-4 py-3 tag transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                  isActive
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-foreground/20 text-foreground/80 hover:border-primary hover:text-primary"
+                }`}
+              >
+                {filter}
+              </button>
+            );
+          })}
+        </div>
+        <ul id="product-grid" className="mt-10 grid gap-x-4 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          {visibleProducts.map((p, i) => (
             <li key={p.sku} className={i % 2 ? "lg:mt-16" : ""}>
               <Reveal delay={i * 100}>
                 <article className="group">

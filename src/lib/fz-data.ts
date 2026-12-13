@@ -37,12 +37,24 @@ export const COLLECTIONS = [
     desc: "Fliperamas, pixels e nostalgia gamer reprogramados para o agora." },
 ];
 
+export const PRODUCT_FILTERS = ["ALL", "NEON RONIN", "DARK PROTOCOL", "ARCADE REBELLION", "INDEPENDENT"] as const;
+export type ProductFilter = (typeof PRODUCT_FILTERS)[number];
+export type ProductUniverse = Exclude<ProductFilter, "ALL">;
+
+type Product = {
+  sku: string;
+  name: string;
+  img: string;
+  alt: string;
+  universe: ProductUniverse;
+};
+
 export const PRODUCTS = [
-  { sku: "FZ-T01", name: "Cyber Ronin Tee", img: pRonin, alt: "Camiseta oversized preta com máscara samurai em azul" },
-  { sku: "FZ-T02", name: "Ghost Signal Tee", img: pGhost, alt: "Camiseta oversized grafite com fantasma e ondas de sinal" },
-  { sku: "FZ-T03", name: "Digital Chaos Tee", img: pChaos, alt: "Camiseta oversized preta com glitch vermelho" },
-  { sku: "FZ-T04", name: "Zero Gravity Tee", img: pZero, alt: "Camiseta oversized preta com astronauta em wireframe" },
-];
+  { sku: "FZ-T01", name: "Cyber Ronin Tee", img: pRonin, alt: "Camiseta oversized preta com máscara samurai em azul", universe: "NEON RONIN" },
+  { sku: "FZ-T02", name: "Ghost Signal Tee", img: pGhost, alt: "Camiseta oversized grafite com fantasma e ondas de sinal", universe: "DARK PROTOCOL" },
+  { sku: "FZ-T03", name: "Digital Chaos Tee", img: pChaos, alt: "Camiseta oversized preta com glitch vermelho", universe: "ARCADE REBELLION" },
+  { sku: "FZ-T04", name: "Zero Gravity Tee", img: pZero, alt: "Camiseta oversized preta com astronauta em wireframe", universe: "INDEPENDENT" },
+] satisfies readonly Product[];
 export const PRICE_PLACEHOLDER = "R$ —,—"; // PLACEHOLDER
 export const SIZES_DEMO = ["P", "M", "G", "GG"];
 
