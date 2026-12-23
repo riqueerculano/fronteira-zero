@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowLeft } from "lucide-react";
-import { PRICE_PLACEHOLDER, SIZES_DEMO, type PRODUCTS } from "@/lib/fz-data";
+import { PRICE_PLACEHOLDER, PRODUCTS, SIZES_DEMO } from "@/lib/fz-data";
 import { Reveal, Tag } from "./primitives";
 
 type ProductDetailProps = {
