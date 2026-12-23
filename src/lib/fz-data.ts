@@ -47,13 +47,14 @@ type Product = {
   img: string;
   alt: string;
   universe: ProductUniverse;
+  description: string;
 };
 
 export const PRODUCTS = [
-  { sku: "FZ-T01", name: "Cyber Ronin Tee", img: pRonin, alt: "Camiseta oversized preta com máscara samurai em azul", universe: "NEON RONIN" },
-  { sku: "FZ-T02", name: "Ghost Signal Tee", img: pGhost, alt: "Camiseta oversized grafite com fantasma e ondas de sinal", universe: "DARK PROTOCOL" },
-  { sku: "FZ-T03", name: "Digital Chaos Tee", img: pChaos, alt: "Camiseta oversized preta com glitch vermelho", universe: "ARCADE REBELLION" },
-  { sku: "FZ-T04", name: "Zero Gravity Tee", img: pZero, alt: "Camiseta oversized preta com astronauta em wireframe", universe: "INDEPENDENT" },
+  { sku: "FZ-T01", name: "Cyber Ronin Tee", img: pRonin, alt: "Camiseta oversized preta com máscara samurai em azul", universe: "NEON RONIN", description: "Uma peça inspirada na estética dos guerreiros samurais e na atmosfera neon das metrópoles futuristas. Identidade urbana com referências à cultura japonesa." },
+  { sku: "FZ-T02", name: "Ghost Signal Tee", img: pGhost, alt: "Camiseta oversized grafite com fantasma e ondas de sinal", universe: "DARK PROTOCOL", description: "Inspirada no universo hacker, nos sinais digitais e nas narrativas cyberpunk. Uma proposta visual para quem encontra identidade no lado obscuro da tecnologia." },
+  { sku: "FZ-T03", name: "Digital Chaos Tee", img: pChaos, alt: "Camiseta oversized preta com glitch vermelho", universe: "ARCADE REBELLION", description: "Uma combinação de estética glitch, cultura gamer e referências digitais. Inspirada no caos visual dos fliperamas e na nostalgia dos jogos clássicos." },
+  { sku: "FZ-T04", name: "Zero Gravity Tee", img: pZero, alt: "Camiseta oversized preta com astronauta em wireframe", universe: "INDEPENDENT", description: "Uma proposta inspirada na exploração espacial, na tecnologia e na sensação de ultrapassar limites. Design conceitual para quem não reconhece fronteiras." },
 ] satisfies readonly Product[];
 export const PRICE_PLACEHOLDER = "R$ —,—"; // PLACEHOLDER
 export const SIZES_DEMO = ["P", "M", "G", "GG"];
