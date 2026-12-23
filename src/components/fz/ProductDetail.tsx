@@ -59,7 +59,9 @@ export function ProductDetail({ product }: ProductDetailProps) {
               </div>
 
               <fieldset className="mt-8">
-                <legend className="tag text-foreground/80">Selecione um tamanho (demonstração)</legend>
+                <legend className="tag text-foreground/80">
+                  Selecione um tamanho (demonstração)
+                </legend>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {SIZES_DEMO.map((size) => {
                     const isSelected = selectedSize === size;
@@ -90,8 +92,8 @@ export function ProductDetail({ product }: ProductDetailProps) {
               <div className="mt-8 border border-primary/40 bg-primary/5 p-4">
                 <p className="tag text-primary">PROJETO CONCEITUAL</p>
                 <p className="mt-2 text-sm leading-relaxed text-foreground/75">
-                  Esta página faz parte de um projeto de portfólio. Não há venda,
-                  estoque, checkout ou processamento de pedidos.
+                  Esta página faz parte de um projeto de portfólio. Não há venda, estoque, checkout
+                  ou processamento de pedidos.
                 </p>
               </div>
             </Reveal>

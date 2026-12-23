@@ -17,7 +17,11 @@ export const Route = createFileRoute("/produtos/$sku")({
   },
   head: ({ loaderData }) => ({
     meta: [
-      { title: loaderData ? `${loaderData.product.name} | Fronteira Zero` : "Produto | Fronteira Zero" },
+      {
+        title: loaderData
+          ? `${loaderData.product.name} | Fronteira Zero`
+          : "Produto | Fronteira Zero",
+      },
       {
         name: "description",
         content: loaderData
