@@ -47,7 +47,7 @@ export function FeaturedProducts() {
                     <span className="font-mono text-sm text-muted-foreground" title="Preço a definir">{PRICE_PLACEHOLDER}</span>
                   </div>
                   <p className="mt-2 tag text-muted-foreground">Tamanhos (demo): {SIZES_DEMO.join(" / ")}</p>
-                  <a href="#newsletter" onClick={() => track("product_click", { sku: p.sku })}
+                  <a href={`/produtos/${p.sku}`} onClick={() => track("product_click", { sku: p.sku })}
                     className="mt-4 flex min-h-11 items-center justify-between border border-foreground/20 px-4 tag transition-colors hover:border-primary hover:text-primary">
                     Ver produto <span aria-hidden>→</span>
                   </a>
